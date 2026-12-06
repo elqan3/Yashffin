@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity, Users, UserRound, Stethoscope, CalendarDays, ClipboardList,
   FileHeart, Pill, Star, Search, Bell, Settings, LayoutDashboard,
@@ -14,6 +14,7 @@ type Doctor = { user_id: string; display_name: string; verification_status: stri
 type Appointment = { id: string; status: string; starts_at: string; price: number; patient_id: string; doctor_id: string };
 
 const money = (value: number) => new Intl.NumberFormat("ar-LY", { maximumFractionDigits: 0 }).format(value) + " د.ل";
+const countFormat = (value: number) => new Intl.NumberFormat("ar-LY").format(value);
 const date = (value: string) => new Intl.DateTimeFormat("ar-LY", { day: "numeric", month: "short", year: "numeric" }).format(new Date(value));
 const statusLabel: Record<string, string> = { verified: "موثّق", pending: "قيد المراجعة", rejected: "مرفوض", confirmed: "مؤكد", pending_approval: "قيد الانتظار", completed: "مكتمل", cancelled: "ملغي", no_show: "لم يحضر" };
 
@@ -30,7 +31,7 @@ export default function AdminDashboard() {
   const [section, setSection] = useState<"overview" | "patients" | "doctors" | "appointments">("overview");
   const [mobileNav, setMobileNav] = useState(false);
 
-  async function loadDashboard() {
+  const loadDashboard = useCallback(async () => {
     setLoading(true); setError("");
     const [profileRes, demoRes, doctorRes, appointmentRes, userCount, patientCount, doctorCount, appointmentCount, pendingCount, rxCount, fileCount, reviewCount] = await Promise.all([
       supabase.from("profiles").select("id,full_name,phone,created_at").order("created_at", { ascending: false }).limit(8),
@@ -53,16 +54,15 @@ export default function AdminDashboard() {
     setDoctors(doctorRes.data ?? []);
     setAppointments(appointmentRes.data ?? []);
     setStats({
-      users: userCount.count ?? 0, patients: (patientCount.count ?? 0) + (demoRes.count ?? 0),
+      users: userCount.count ?? 0, patients: (patientCount.count ?? 0) + (demoRes.data?.length ?? 0),
       doctors: doctorCount.count ?? 0, appointments: appointmentCount.count ?? 0,
       pendingDoctors: pendingCount.count ?? 0, prescriptions: rxCount.count ?? 0,
       files: fileCount.count ?? 0, reviews: reviewCount.count ?? 0
     });
     setLoading(false);
-  }
+  }, [supabase]);
 
-  // Initial data load is intentionally triggered by the dashboard refresh control to keep errors visible.
-  useState(() => { void loadDashboard(); return null; });
+  useEffect(() => { void loadDashboard(); }, [loadDashboard]);
 
   const filteredDemo = demoPatients.filter((p) => (p.full_name + " " + p.email + " " + (p.phone ?? "")).toLowerCase().includes(query.toLowerCase()));
   const nav = [
@@ -91,10 +91,10 @@ export default function AdminDashboard() {
         {section === "overview" && <>
           <div className="admin-welcome"><div><span>لوحة إدارة يشفين</span><h2>مرحباً بك في مركز التحكم</h2><p>هذه نظرة مباشرة على بيانات المنصة المسجلة في Supabase.</p><div className="admin-welcome-meta"><i/> يتم تحديث البيانات عند فتح الصفحة أو الضغط على تحديث</div></div><div className="admin-welcome-art"><Activity size={66}/><span/><span/></div></div>
           <div className="admin-stat-grid">
-            <Stat icon={<Users/>} label="إجمالي الحسابات" value={money(stats.users)} hint="ملفات المستخدمين المسجلة" tone="teal"/>
-            <Stat icon={<UserRound/>} label="المرضى" value={money(stats.patients)} hint="حقيقيون + سجلات تجريبية" tone="blue"/>
-            <Stat icon={<Stethoscope/>} label="الأطباء" value={money(stats.doctors)} hint={`${stats.pendingDoctors} طلب توثيق قيد المراجعة`} tone="purple"/>
-            <Stat icon={<CalendarDays/>} label="المواعيد" value={money(stats.appointments)} hint="جميع حالات الحجز" tone="orange"/>
+            <Stat icon={<Users/>} label="إجمالي الحسابات" value={countFormat(stats.users)} hint="ملفات المستخدمين المسجلة" tone="teal"/>
+            <Stat icon={<UserRound/>} label="المرضى" value={countFormat(stats.patients)} hint="حقيقيون + سجلات تجريبية" tone="blue"/>
+            <Stat icon={<Stethoscope/>} label="الأطباء" value={countFormat(stats.doctors)} hint={`${stats.pendingDoctors} طلب توثيق قيد المراجعة`} tone="purple"/>
+            <Stat icon={<CalendarDays/>} label="المواعيد" value={countFormat(stats.appointments)} hint="جميع حالات الحجز" tone="orange"/>
           </div>
           <div className="admin-secondary-grid">
             <div className="admin-panel"><div className="admin-panel-head"><div><h3>آخر المستخدمين</h3><p>أحدث الحسابات المسجلة فعلياً</p></div><button onClick={() => setSection("patients")}>عرض الكل <ArrowUpLeft size={15}/></button></div>
