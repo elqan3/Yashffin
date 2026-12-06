@@ -1,0 +1,12 @@
+import {redirect} from "next/navigation";
+import {CalendarDays,Users,ClipboardList,FileHeart,Bell,LogOut,Stethoscope,Clock3,CheckCircle2} from "lucide-react";
+import {getSessionRole} from "@/lib/auth";
+import {Brand} from "@/components/brand";
+export default async function DoctorDashboard(){
+ const {user,role}=await getSessionRole();if(!user)redirect("/login");if(role!=="doctor"&&role!=="admin")redirect("/dashboard");
+ return <main className="dashboard-shell"><aside className="sidebar"><Brand/><div className="side-profile"><span className="avatar doctor-avatar-small"><Stethoscope/></span><div><b>مساحة الطبيب</b><small>حساب طبي معتمد</small></div></div><nav className="side-nav"><a className="active"><CalendarDays/> لوحة التحكم</a><a><Users/> المرضى</a><a><ClipboardList/> الاستشارات</a><a><FileHeart/> الوصفات والملفات</a><a><Bell/> الإشعارات</a></nav><form action="/auth/signout" method="post"><button className="side-logout"><LogOut/> تسجيل الخروج</button></form></aside>
+ <section className="dashboard-main"><header className="dash-top"><div><small>بوابة الكوادر الطبية</small><h1>لوحة الطبيب</h1><p>إدارة مواعيدك ومتابعة الحالات من مكان واحد.</p></div><span className="verified-pill"><CheckCircle2/> حساب طبي</span></header>
+ <div className="doctor-welcome"><div><span className="section-kicker light-kicker">مرحباً بك في يشفين</span><h2>رعاية متصلة، وأثر يصل أبعد.</h2><p>هذه مساحة العمل الخاصة بك لإدارة نشاطك الطبي عبر المنصة.</p></div><Stethoscope size={72}/></div>
+ <div className="dash-section-title"><div><h2>نظرة عامة</h2><p>ملخص أقسام لوحة الطبيب.</p></div></div><div className="dash-cards"><div className="dash-card"><span><CalendarDays/></span><h3>المواعيد</h3><p>إدارة المواعيد القادمة وحالات الحجز.</p><small className="empty-tag">لا توجد مواعيد لعرضها</small></div><div className="dash-card"><span><Users/></span><h3>المرضى</h3><p>الوصول إلى المرضى المرتبطين بمواعيدك.</p><small className="empty-tag">لا توجد سجلات بعد</small></div><div className="dash-card"><span><ClipboardList/></span><h3>الاستشارات</h3><p>متابعة الاستشارات وتوثيقها.</p><small className="empty-tag">لا توجد استشارات بعد</small></div></div>
+ <div className="notice-panel"><Clock3/><div><b>نسخة أولية</b><p>ستُفعّل إجراءات قبول المواعيد وتوثيق الاستشارات والوصفات بعد استكمال واجهات العمليات وربطها بسياسات قاعدة البيانات.</p></div></div></section></main>;
+}
