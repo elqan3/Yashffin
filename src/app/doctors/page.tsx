@@ -122,7 +122,7 @@ export default function DoctorsPage() {
     <main className="doctors-page" dir="rtl">
       <header className="doctors-header">
         <div className="doctors-header-inner">
-          <Link href="/dashboard" className="doctors-brand"><Brand /></Link>
+          <div className="doctors-brand"><Brand /></div>
           <div className="doctors-header-links">
             <span><ShieldCheck size={16} /> دليل الأطباء المعتمدين</span>
             <Link href="/dashboard">العودة إلى لوحة المريض <ArrowRight size={16} /></Link>
