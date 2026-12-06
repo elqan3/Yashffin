@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { Brand } from "@/components/brand";
+export function SiteHeader(){return <header className="site-header"><div className="container nav-wrap"><Brand/><nav className="main-nav"><a href="/#how">كيف تعمل المنصة</a><a href="/#services">الخدمات</a><a href="/#about">عن يشفين</a></nav><div className="nav-actions"><Link href="/login" className="login-link">تسجيل الدخول</Link><Link href="/signup" className="btn btn-primary btn-sm">ابدأ الآن</Link></div></div></header>}
