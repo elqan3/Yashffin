@@ -1,0 +1,13 @@
+"use client";
+import Link from "next/link";
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+import {Mail,LockKeyhole,ArrowLeft,ShieldCheck} from "lucide-react";
+import {Brand} from "@/components/brand";
+import {createClient} from "@/lib/supabase/client";
+export default function LoginPage(){
+ const router=useRouter();const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [error,setError]=useState("");const [loading,setLoading]=useState(false);
+ async function submit(e:React.FormEvent){e.preventDefault();setError("");setLoading(true);try{const supabase=createClient();const {data,error}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(error)throw error;const {data:roleData}=await supabase.from("user_roles").select("role").eq("user_id",data.user.id).maybeSingle();const role=roleData?.role;router.push(role==="doctor"?"/doctor":role==="admin"?"/admin":"/dashboard");router.refresh();}catch(err){setError(err instanceof Error?err.message:"تعذر تسجيل الدخول.");}finally{setLoading(false);}}
+ return <main className="auth-shell"><aside className="auth-aside"><Brand light/><div className="auth-aside-content"><span className="section-kicker light-kicker">يشفين معك أينما كنت</span><h1>حسابك الصحي،<br/>في متناول يدك.</h1><p>تابع مواعيدك وخدماتك الصحية من مساحة واحدة مصممة لتكون واضحة وسهلة.</p><div className="auth-aside-foot"><ShieldCheck/> دخول آمن إلى حسابك</div></div><span className="auth-watermark">YASHFFIN</span></aside>
+ <section className="auth-main"><div className="auth-form-wrap"><Link href="/" className="back-home">العودة للرئيسية <ArrowLeft/></Link><span className="section-kicker">مرحباً بعودتك</span><h2>تسجيل الدخول</h2><p className="auth-subtitle">أدخل بيانات حسابك للمتابعة.</p><form onSubmit={submit} className="auth-form"><label>البريد الإلكتروني</label><div className="field"><Mail/><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com" required dir="ltr" autoComplete="email"/></div><label>كلمة المرور</label><div className="field"><LockKeyhole/><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="كلمة المرور" required autoComplete="current-password"/></div>{error&&<p className="form-error">{error}</p>}<button className="btn btn-primary btn-full" disabled={loading}>{loading?"جارٍ تسجيل الدخول...":"تسجيل الدخول"} <ArrowLeft/></button></form><p className="auth-switch">ليس لديك حساب؟ <Link href="/signup">إنشاء حساب مريض</Link></p><div className="doctor-notice"><ShieldCheck/><span>دخول الأطباء متاح للحسابات التي تنشئها الإدارة فقط. لا يوجد تسجيل طبيب ذاتي.</span></div></div></section></main>;
+}
