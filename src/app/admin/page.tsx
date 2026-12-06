@@ -2,13 +2,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity, Users, UserRound, Stethoscope, CalendarDays, ClipboardList,
-  FileHeart, Pill, Star, Search, Bell, Settings, LayoutDashboard,
-  LogOut, ArrowUpLeft, ShieldCheck, Clock3, MapPin, RefreshCw,
-  Menu, X, Database, FlaskConical
+  Star, Search, LayoutDashboard, LogOut, ArrowUpLeft, ShieldCheck,
+  RefreshCw, Menu, X, Database, FlaskConical
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Profile = { id: string; full_name: string | null; phone: string | null; created_at: string };
+type PatientRecord = { user_id: string; birth_date: string | null; gender: string | null; blood_type: string | null; profiles: { full_name: string | null; phone: string | null } | null };
 type DemoPatient = { id: string; full_name: string; email: string; phone: string | null; birth_date: string | null; gender: string | null; blood_type: string | null; city_id: number | null; created_at: string };
 type Doctor = { user_id: string; display_name: string; verification_status: string; years_experience: number; consultation_price: number };
 type Appointment = { id: string; status: string; starts_at: string; price: number; patient_id: string; doctor_id: string };
@@ -22,10 +22,11 @@ export default function AdminDashboard() {
   const supabase = useMemo(() => createClient(), []);
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [demoPatients, setDemoPatients] = useState<DemoPatient[]>([]);
+  const [realPatients, setRealPatients] = useState<PatientRecord[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
-  const [stats, setStats] = useState({ users: 0, patients: 0, doctors: 0, appointments: 0, pendingDoctors: 0, prescriptions: 0, files: 0, reviews: 0 });
-  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState({ users: 0, patients: 0, doctors: 0, appointments: 0, pendingDoctors: 0, reviews: 0 });
+  const [, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [section, setSection] = useState<"overview" | "patients" | "doctors" | "appointments">("overview");
@@ -33,9 +34,10 @@ export default function AdminDashboard() {
 
   const loadDashboard = useCallback(async () => {
     setLoading(true); setError("");
-    const [profileRes, demoRes, doctorRes, appointmentRes, userCount, patientCount, doctorCount, appointmentCount, pendingCount, rxCount, fileCount, reviewCount] = await Promise.all([
+    const [profileRes, demoRes, realPatientRes, doctorRes, appointmentRes, userCount, patientCount, doctorCount, appointmentCount, pendingCount, reviewCount] = await Promise.all([
       supabase.from("profiles").select("id,full_name,phone,created_at").order("created_at", { ascending: false }).limit(8),
       supabase.from("admin_demo_patients").select("id,full_name,email,phone,birth_date,gender,blood_type,city_id,created_at").order("created_at", { ascending: false }),
+      supabase.from("patients").select("user_id,birth_date,gender,blood_type,profiles!patients_user_id_fkey(full_name,phone)"),
       supabase.from("doctors").select("user_id,display_name,verification_status,years_experience,consultation_price").order("created_at", { ascending: false }).limit(8),
       supabase.from("appointments").select("id,status,starts_at,price,patient_id,doctor_id").order("created_at", { ascending: false }).limit(8),
       supabase.from("profiles").select("*", { count: "exact", head: true }),
@@ -43,21 +45,19 @@ export default function AdminDashboard() {
       supabase.from("doctors").select("*", { count: "exact", head: true }),
       supabase.from("appointments").select("*", { count: "exact", head: true }),
       supabase.from("doctors").select("*", { count: "exact", head: true }).eq("verification_status", "pending"),
-      supabase.from("prescriptions").select("*", { count: "exact", head: true }),
-      supabase.from("medical_files").select("*", { count: "exact", head: true }),
       supabase.from("reviews").select("*", { count: "exact", head: true }),
     ]);
-    const firstError = [profileRes, demoRes, doctorRes, appointmentRes].find((r) => r.error)?.error;
+    const firstError = [profileRes, demoRes, realPatientRes, doctorRes, appointmentRes].find((r) => r.error)?.error;
     if (firstError) setError(firstError.message);
     setProfiles(profileRes.data ?? []);
     setDemoPatients(demoRes.data ?? []);
+    setRealPatients((realPatientRes.data ?? []) as unknown as PatientRecord[]);
     setDoctors(doctorRes.data ?? []);
     setAppointments(appointmentRes.data ?? []);
     setStats({
       users: userCount.count ?? 0, patients: (patientCount.count ?? 0) + (demoRes.data?.length ?? 0),
       doctors: doctorCount.count ?? 0, appointments: appointmentCount.count ?? 0,
-      pendingDoctors: pendingCount.count ?? 0, prescriptions: rxCount.count ?? 0,
-      files: fileCount.count ?? 0, reviews: reviewCount.count ?? 0
+      pendingDoctors: pendingCount.count ?? 0, reviews: reviewCount.count ?? 0
     });
     setLoading(false);
   }, [supabase]);
@@ -101,14 +101,14 @@ export default function AdminDashboard() {
               <div className="admin-table-wrap"><table><thead><tr><th>المستخدم</th><th>رقم الهاتف</th><th>تاريخ التسجيل</th></tr></thead><tbody>{profiles.map(p => <tr key={p.id}><td><span className="admin-person"><i>{(p.full_name || "م").slice(0,1)}</i><b>{p.full_name || "مستخدم بدون اسم"}</b></span></td><td>{p.phone || "—"}</td><td>{date(p.created_at)}</td></tr>)}{profiles.length === 0 && <tr><td colSpan={3} className="admin-empty">لا توجد حسابات لعرضها.</td></tr>}</tbody></table></div>
             </div>
             <div className="admin-panel"><div className="admin-panel-head"><div><h3>ملخص الخدمات</h3><p>حجم البيانات في الأقسام الرئيسية</p></div><span className="admin-panel-icon"><Activity size={18}/></span></div>
-              <div className="admin-service-list"><Service icon={<ClipboardList/>} label="الوصفات الطبية" value={stats.prescriptions}/><Service icon={<FileHeart/>} label="الملفات الطبية" value={stats.files}/><Service icon={<Star/>} label="تقييمات الأطباء" value={stats.reviews}/><Service icon={<CalendarDays/>} label="المواعيد" value={stats.appointments}/></div>
+              <div className="admin-service-list"><Service icon={<ClipboardList/>} label="طلبات توثيق الأطباء" value={stats.pendingDoctors}/><Service icon={<Stethoscope/>} label="الأطباء المسجلون" value={stats.doctors}/><Service icon={<Star/>} label="تقييمات الأطباء" value={stats.reviews}/><Service icon={<CalendarDays/>} label="المواعيد" value={stats.appointments}/></div>
             </div>
           </div>
           <div className="admin-panel admin-panel-gap"><div className="admin-panel-head"><div><h3>طلبات توثيق الأطباء</h3><p>مراجعة حالة مقدمي الخدمة الطبية</p></div><button onClick={() => setSection("doctors")}>إدارة الأطباء <ArrowUpLeft size={15}/></button></div>
             <div className="admin-doctor-grid">{doctors.slice(0,4).map(d => <div className="admin-doctor-card" key={d.user_id}><span className="admin-doctor-avatar"><Stethoscope/></span><div className="admin-doctor-info"><b>{d.display_name}</b><small>{d.years_experience} سنوات خبرة · {money(Number(d.consultation_price))}</small></div><span className={`admin-status status-${d.verification_status}`}>{statusLabel[d.verification_status] || d.verification_status}</span></div>)}{doctors.length === 0 && <p className="admin-empty">لا توجد سجلات أطباء.</p>}</div>
           </div>
         </>}
-        {section === "patients" && <div className="admin-panel"><div className="admin-panel-head"><div><h3>سجل المرضى التجريبي</h3><p>10 سجلات وهمية للاختبار — ليست حسابات دخول حقيقية.</p></div><span className="admin-demo-tag"><FlaskConical size={14}/> بيانات تطوير</span></div><div className="admin-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="ابحث بالاسم أو البريد أو الهاتف..."/></div><div className="admin-table-wrap"><table><thead><tr><th>الاسم</th><th>البريد التجريبي</th><th>الهاتف</th><th>فصيلة الدم</th><th>الجنس</th></tr></thead><tbody>{filteredDemo.map(p => <tr key={p.id}><td><span className="admin-person"><i>{p.full_name.slice(0,1)}</i><b>{p.full_name}</b></span></td><td dir="ltr">{p.email}</td><td>{p.phone}</td><td><span className="admin-blood">{p.blood_type || "—"}</span></td><td>{p.gender === "male" ? "ذكر" : "أنثى"}</td></tr>)}{filteredDemo.length === 0 && <tr><td colSpan={5} className="admin-empty">لا توجد نتائج مطابقة.</td></tr>}</tbody></table></div><div className="admin-demo-note"><FlaskConical size={16}/> هذه السجلات محفوظة في جدول منفصل ولا تنشئ مستخدمين أو كلمات مرور في نظام المصادقة.</div></div>}
+        {section === "patients" && <div className="admin-panel"><div className="admin-panel-head"><div><h3>المرضى المسجلون فعلياً</h3><p>ملفات المرضى المرتبطة بحسابات المصادقة الحقيقية.</p></div><span className="admin-count-pill">{realPatients.length} مريض</span></div><div className="admin-table-wrap"><table><thead><tr><th>المريض</th><th>الهاتف</th><th>تاريخ الميلاد</th><th>الجنس</th><th>فصيلة الدم</th></tr></thead><tbody>{realPatients.map(p => <tr key={p.user_id}><td><b>{p.profiles?.full_name || "مستخدم بدون اسم"}</b></td><td>{p.profiles?.phone || "—"}</td><td>{p.birth_date || "—"}</td><td>{p.gender === "male" ? "ذكر" : p.gender === "female" ? "أنثى" : "—"}</td><td>{p.blood_type || "—"}</td></tr>)}{realPatients.length === 0 && <tr><td colSpan={5} className="admin-empty">لا توجد ملفات مرضى حقيقية بعد.</td></tr>}</tbody></table></div></div><div className="admin-panel admin-panel-gap"><div className="admin-panel-head"><div><h3>سجلات مرضى تجريبية</h3><p>10 سجلات وهمية للاختبار — ليست حسابات دخول حقيقية.</p></div><span className="admin-demo-tag"><FlaskConical size={14}/> بيانات تطوير</span></div><div className="admin-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="ابحث بالاسم أو البريد أو الهاتف..."/></div><div className="admin-table-wrap"><table><thead><tr><th>الاسم</th><th>البريد التجريبي</th><th>الهاتف</th><th>فصيلة الدم</th><th>الجنس</th></tr></thead><tbody>{filteredDemo.map(p => <tr key={p.id}><td><span className="admin-person"><i>{p.full_name.slice(0,1)}</i><b>{p.full_name}</b></span></td><td dir="ltr">{p.email}</td><td>{p.phone}</td><td><span className="admin-blood">{p.blood_type || "—"}</span></td><td>{p.gender === "male" ? "ذكر" : "أنثى"}</td></tr>)}{filteredDemo.length === 0 && <tr><td colSpan={5} className="admin-empty">لا توجد نتائج مطابقة.</td></tr>}</tbody></table></div><div className="admin-demo-note"><FlaskConical size={16}/> هذه السجلات محفوظة في جدول منفصل ولا تنشئ مستخدمين أو كلمات مرور في نظام المصادقة.</div></div>}
         {section === "doctors" && <div className="admin-panel"><div className="admin-panel-head"><div><h3>الأطباء المسجلون</h3><p>بيانات مباشرة من جدول doctors</p></div><span className="admin-count-pill">{stats.doctors} طبيب</span></div><div className="admin-table-wrap"><table><thead><tr><th>الطبيب</th><th>سنوات الخبرة</th><th>سعر الاستشارة</th><th>حالة التوثيق</th></tr></thead><tbody>{doctors.map(d => <tr key={d.user_id}><td><b>{d.display_name}</b></td><td>{d.years_experience}</td><td>{money(Number(d.consultation_price))}</td><td><span className={`admin-status status-${d.verification_status}`}>{statusLabel[d.verification_status] || d.verification_status}</span></td></tr>)}{doctors.length === 0 && <tr><td colSpan={4} className="admin-empty">لا توجد سجلات أطباء.</td></tr>}</tbody></table></div></div>}
         {section === "appointments" && <div className="admin-panel"><div className="admin-panel-head"><div><h3>المواعيد</h3><p>بيانات مباشرة من جدول appointments</p></div><span className="admin-count-pill">{stats.appointments} موعد</span></div><div className="admin-table-wrap"><table><thead><tr><th>رقم الحجز</th><th>المريض</th><th>الطبيب</th><th>التاريخ</th><th>الحالة</th><th>السعر</th></tr></thead><tbody>{appointments.map(a => <tr key={a.id}><td dir="ltr">{a.id.slice(0,8)}</td><td>{a.patient_id.slice(0,8)}…</td><td>{a.doctor_id.slice(0,8)}…</td><td>{date(a.starts_at)}</td><td><span className={`admin-status status-${a.status}`}>{statusLabel[a.status] || a.status}</span></td><td>{money(Number(a.price))}</td></tr>)}{appointments.length === 0 && <tr><td colSpan={6} className="admin-empty"><CalendarDays size={24}/><b>لا توجد مواعيد حتى الآن</b><small>ستظهر الحجوزات هنا بمجرد أن يبدأ المرضى في حجز المواعيد.</small></td></tr>}</tbody></table></div></div>}
         <footer className="admin-footer"><span>يشفين © {new Date().getFullYear()}</span><span><ShieldCheck size={14}/> لوحة الإدارة · متصلة بقاعدة البيانات</span></footer>
