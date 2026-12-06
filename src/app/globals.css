@@ -67,3 +67,81 @@
 .admin-mobile-menu,.admin-mobile-close,.admin-backdrop{display:none}
 @media(max-width:1100px){.admin-shell{grid-template-columns:225px minmax(0,1fr)}.admin-sidebar{padding-inline:15px}.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-secondary-grid{grid-template-columns:1fr}}
 @media(max-width:680px){.admin-shell{display:block}.admin-sidebar{position:fixed;right:0;top:0;width:275px;max-width:85vw;transform:translateX(105%);transition:transform .22s ease;height:100dvh;min-height:100dvh}.admin-sidebar-open{transform:translateX(0)}.admin-mobile-close{display:grid;margin-right:auto;border-color:#ffffff2a;background:#ffffff10;color:#fff}.admin-backdrop{display:block;position:fixed;inset:0;background:#071e2c80;border:0;z-index:30}.admin-mobile-menu{display:grid}.admin-topbar{height:64px;padding:0 15px;gap:10px}.admin-breadcrumb{margin-left:auto}.admin-top-actions{gap:9px}.admin-live{font-size:0;gap:0}.admin-live i{width:8px;height:8px}.admin-content{padding:25px 14px 20px}.admin-heading{align-items:flex-start}.admin-heading h1{font-size:23px}.admin-heading p{font-size:9px}.admin-refresh{font-size:0;padding:10px}.admin-refresh svg{width:17px}.admin-welcome{padding:22px 19px;min-height:160px}.admin-welcome h2{font-size:18px}.admin-welcome p{font-size:9px;max-width:245px}.admin-welcome-art{width:70px;height:70px}.admin-welcome-art svg{width:36px}.admin-welcome-meta{font-size:8px}.admin-stat-grid{gap:9px;margin-top:11px}.admin-stat-card{padding:13px 10px;gap:8px}.admin-stat-icon{width:34px;height:34px;border-radius:10px}.admin-stat-icon svg{width:16px}.admin-stat-copy small{font-size:8px}.admin-stat-copy strong{font-size:20px}.admin-stat-copy em{font-size:7px}.admin-secondary-grid{gap:11px;margin-top:11px}.admin-panel{padding:14px 11px}.admin-panel-head h3{font-size:12px}.admin-panel-head p{font-size:8px}.admin-table-wrap th{font-size:8px;padding:9px 8px}.admin-table-wrap td{font-size:9px;padding:10px 8px}.admin-person i{width:25px;height:25px}.admin-person b{font-size:9px}.admin-doctor-grid{grid-template-columns:1fr}.admin-doctor-card{padding:9px}.admin-footer{font-size:8px;gap:10px}.admin-footer span:last-child{font-size:0}.admin-footer span:last-child svg{width:15px}.admin-demo-tag{font-size:8px;padding:6px 8px}}
+
+
+/* Patient-facing doctors directory */
+.doctors-page{min-height:100vh;background:#f7fafa;color:#173747}
+.doctors-container{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.doctors-header{height:76px;background:#fff;border-bottom:1px solid #e8eeee}
+.doctors-header-inner{width:min(1160px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.doctors-brand{display:flex;align-items:center}
+.doctors-header-links{display:flex;align-items:center;gap:28px;color:#71858b;font-size:10px}
+.doctors-header-links span,.doctors-header-links a{display:flex;align-items:center;gap:8px}
+.doctors-header-links span svg{color:#0a9b8e}.doctors-header-links a{color:#0b8179;font-weight:700}
+.doctors-hero{background:radial-gradient(ellipse at 77% 40%,#12a99a26,transparent 36%),linear-gradient(115deg,#f0f9f7,#fff 68%);padding:62px 0 24px;overflow:hidden}
+.doctors-hero>.doctors-container{position:relative;min-height:280px;display:flex;align-items:center}
+.doctors-hero-copy{max-width:590px;position:relative;z-index:2}
+.doctors-eyebrow,.doctors-section-kicker{display:inline-flex;align-items:center;gap:9px;color:#078c81;font-size:10px;font-weight:700}
+.doctors-eyebrow{padding:8px 13px;border:1px solid #d5eee8;background:#f4fbf9;border-radius:30px}
+.doctors-eyebrow i{width:7px;height:7px;border-radius:50%;background:#0da99b;box-shadow:0 0 0 4px #d7f3ee}
+.doctors-hero h1{font-size:clamp(40px,5vw,58px);line-height:1.4;letter-spacing:-1.5px;color:#0b2b3e;margin:18px 0 9px;font-weight:800}
+.doctors-hero h1 em{font-style:normal;color:#079b91}
+.doctors-hero-copy>p{font-size:12px;color:#6e8289;line-height:2.1;max-width:490px;margin:0}
+.doctors-hero-symbol{position:absolute;left:10%;top:10px;width:260px;height:230px;border:1px dashed #0a9c8c40;border-radius:48% 52% 43% 57%;display:grid;place-items:center;transform:rotate(-9deg)}
+.doctors-hero-symbol>div{width:150px;height:150px;border-radius:45px;background:linear-gradient(145deg,#0c3446,#147d78);color:#b3e8df;display:grid;place-items:center;box-shadow:0 25px 65px #0c34462b;transform:rotate(9deg)}
+.doctors-hero-symbol>span{position:absolute;right:24px;bottom:23px;width:48px;height:48px;border-radius:16px;background:#fff;color:#079b91;display:grid;place-items:center;box-shadow:0 12px 30px #0b26381c;transform:rotate(9deg)}
+.doctors-hero-bottom{position:absolute;right:0;bottom:0;display:flex;gap:22px;color:#6e858b;font-size:9px}
+.doctors-hero-bottom span{display:flex;align-items:center;gap:7px}.doctors-hero-bottom svg{color:#079b91}
+.doctors-content{padding-top:44px;padding-bottom:60px}
+.doctors-title-row{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+.doctors-title-row h2{font-size:23px;color:#123547;margin:5px 0 2px}
+.doctors-title-row p{font-size:10px;color:#87979c;margin:0}
+.doctors-total{display:flex;align-items:center;gap:9px;background:#e9f6f3;border:1px solid #d9eee9;border-radius:11px;padding:9px 13px;color:#0b897e}
+.doctors-total b{font-size:18px}.doctors-total span{font-size:9px}
+.doctors-filter-panel{display:grid;grid-template-columns:minmax(220px,1.6fr) minmax(150px,.8fr) minmax(150px,.8fr) auto;gap:10px;background:#fff;border:1px solid #e7eeee;border-radius:15px;padding:13px;box-shadow:0 8px 24px #17374708}
+.doctors-search,.doctors-select{height:48px;border:1px solid #e5ecec;border-radius:10px;display:flex;align-items:center;gap:10px;padding:0 13px;color:#8da0a5;min-width:0;position:relative}
+.doctors-search:focus-within,.doctors-select:focus-within{border-color:#0a9b8e;box-shadow:0 0 0 3px #079b9110}
+.doctors-search input{border:0;outline:0;background:transparent;width:100%;min-width:0;color:#183b4b;font:inherit;font-size:10px}
+.doctors-search input::placeholder{color:#a0adb1}
+.doctors-select{display:block;padding:5px 12px}
+.doctors-select span{display:block;color:#98a6aa;font-size:8px;line-height:1.5}
+.doctors-select select{width:100%;height:24px;border:0;outline:0;appearance:none;background:transparent;color:#31515d;font:inherit;font-size:10px;padding:0 0 0 22px}
+.doctors-select>svg{position:absolute;left:11px;bottom:13px;pointer-events:none;color:#91a2a7}
+.doctors-clear{height:48px;padding:0 14px;border:1px solid #e4ecec;background:#f9fbfb;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;color:#668087;font:inherit;font-size:9px;white-space:nowrap}
+.doctors-clear:hover{border-color:#0a9b8e;color:#07877d}
+.doctors-results-line{display:flex;align-items:center;gap:10px;margin:25px 2px 13px;color:#71868d;font-size:10px}
+.doctors-results-line b{color:#0a8d82;background:#e7f5f2;border-radius:20px;padding:4px 9px;font-size:9px}
+.doctors-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.patient-doctor-card{background:#fff;border:1px solid #e7eeee;border-radius:15px;padding:19px 19px 15px;min-width:0;transition:.2s;box-shadow:0 5px 18px #17374705}
+.patient-doctor-card:hover{transform:translateY(-3px);border-color:#cfe9e3;box-shadow:0 16px 36px #17374710}
+.patient-doctor-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.patient-doctor-avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#e6f5f1,#eaf2fa);color:#258f88;display:grid;place-items:center}
+.patient-doctor-verified{display:flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;background:#e9f7f1;color:#14835d;font-size:8px;font-weight:700}
+.patient-doctor-card h3{font-size:14px;color:#17394a;margin:0 0 3px}
+.patient-doctor-specialty{font-size:10px;color:#078f84;font-weight:700;margin:0 0 13px}
+.patient-doctor-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:13px;border-bottom:1px solid #eef2f2}
+.patient-doctor-meta span{display:flex;align-items:center;gap:5px;color:#829399;font-size:9px}
+.patient-doctor-meta svg{color:#8aa2a6}
+.patient-doctor-bio{font-size:9px;color:#77888e;line-height:1.9;margin:11px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.patient-doctor-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:13px;margin-top:10px;border-top:1px solid #eef2f2}
+.patient-doctor-rating{display:flex;align-items:center;gap:5px;color:#d99b37}
+.patient-doctor-rating b{font-size:11px;color:#344f5b}.patient-doctor-rating small{font-size:8px;color:#9aa7ab}
+.patient-doctor-price{text-align:left}.patient-doctor-price b,.patient-doctor-price small{display:block}
+.patient-doctor-price b{font-size:12px;color:#0b8179}.patient-doctor-price small{font-size:8px;color:#98a5a9}
+.doctors-empty{background:#fff;border:1px dashed #dce8e7;border-radius:16px;padding:50px 20px;text-align:center}
+.doctors-empty>span{width:58px;height:58px;border-radius:18px;background:#e9f6f3;color:#0b9589;display:grid;place-items:center;margin:0 auto 13px}
+.doctors-empty h3{font-size:15px;color:#244653;margin:0 0 5px}.doctors-empty p{font-size:10px;color:#87969b;margin:0 0 17px}
+.doctors-empty button,.doctors-error button{border:0;border-radius:9px;background:#079b91;color:#fff;padding:10px 15px;font:inherit;font-size:10px;font-weight:700}
+.doctors-error{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff3f1;border:1px solid #f3d7d2;border-radius:12px;padding:13px 15px;color:#a74b42;font-size:10px}
+.doctor-skeleton{background:#fff;border:1px solid #e8eeee;border-radius:15px;padding:19px;min-height:220px}
+.doctor-skeleton i,.doctor-skeleton span{display:block;background:linear-gradient(90deg,#f0f4f4,#e8eeee,#f0f4f4);background-size:200% 100%;animation:doctorShimmer 1.3s infinite;border-radius:8px}
+.doctor-skeleton i{width:52px;height:52px;border-radius:16px;margin-bottom:18px}
+.doctor-skeleton span{height:11px;width:65%;margin:10px 0}.doctor-skeleton span:nth-child(3){width:45%}.doctor-skeleton span:nth-child(4){width:85%;margin-top:24px}
+@keyframes doctorShimmer{to{background-position:-200% 0}}
+.doctors-disclaimer{display:flex;align-items:center;gap:10px;background:#eef7f5;border:1px solid #dceee9;border-radius:11px;padding:12px 15px;margin-top:23px;color:#0b8c80}
+.doctors-disclaimer svg{flex:none}.doctors-disclaimer p{font-size:9px;color:#71868a;line-height:1.9;margin:0}
+.doctors-footer{background:#092536;padding:25px 0;color:#fff}
+.doctors-footer>div{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.doctors-footer>div>span{font-size:9px;color:#a2b7bd}
+@media(max-width:950px){.doctors-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doctors-filter-panel{grid-template-columns:1fr 1fr}.doctors-search{grid-column:1/-1}.doctors-clear{grid-column:1/-1}}
+@media(max-width:640px){.doctors-container,.doctors-header-inner{width:calc(100% - 30px)}.doctors-header{height:66px}.doctors-header-links{gap:12px;font-size:0}.doctors-header-links span{display:none}.doctors-header-links a{font-size:9px}.doctors-hero{padding:42px 0 22px}.doctors-hero>.doctors-container{min-height:300px;align-items:flex-start}.doctors-hero-copy{max-width:100%}.doctors-hero h1{font-size:39px}.doctors-hero-copy>p{font-size:10px;max-width:270px}.doctors-hero-symbol{left:-32px;top:92px;width:170px;height:160px;opacity:.75}.doctors-hero-symbol>div{width:94px;height:94px;border-radius:30px}.doctors-hero-symbol>div svg{width:44px}.doctors-hero-symbol>span{width:36px;height:36px;right:12px;bottom:13px}.doctors-hero-bottom{bottom:0;gap:13px;font-size:8px}.doctors-hero-bottom span{gap:5px}.doctors-content{padding-top:30px;padding-bottom:40px}.doctors-title-row h2{font-size:20px}.doctors-title-row p{font-size:9px}.doctors-total{padding:7px 9px;gap:6px}.doctors-total b{font-size:15px}.doctors-total span{font-size:8px}.doctors-filter-panel{grid-template-columns:1fr 1fr;padding:10px;gap:8px}.doctors-search{grid-column:1/-1;height:45px}.doctors-select{height:45px}.doctors-select select{font-size:9px}.doctors-clear{grid-column:1/-1;height:40px}.doctors-grid{grid-template-columns:1fr;gap:10px}.patient-doctor-card{padding:16px}.patient-doctor-card h3{font-size:13px}.doctors-footer>div{align-items:flex-start;flex-direction:column;gap:10px}.doctors-footer .brand{font-size:19px}}
