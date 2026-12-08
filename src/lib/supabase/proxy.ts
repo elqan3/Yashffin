@@ -22,25 +22,20 @@ export async function updateSession(request: NextRequest) {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet, headers) {
+      setAll(cookiesToSet) {
         // Keep the request cookie jar in sync for downstream Server Components.
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
 
-        // Rebuild the response so refreshed cookies are returned to the browser.
+        // Return refreshed cookies to the browser.
         supabaseResponse = NextResponse.next({ request });
         cookiesToSet.forEach(({ name, value, options }) => {
           supabaseResponse.cookies.set(name, value, options);
-        });
-
-        // Prevent shared caches/CDNs from caching responses containing auth state.
-        Object.entries(headers).forEach(([name, value]) => {
-          supabaseResponse.headers.set(name, value);
         });
       },
     },
   });
 
-  // Refresh/validate the auth token on every matched request.
+  // Validate the access token and refresh it when needed.
   await supabase.auth.getClaims();
 
   return supabaseResponse;
