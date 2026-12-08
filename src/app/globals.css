@@ -145,3 +145,84 @@
 .doctors-footer>div>span{font-size:9px;color:#a2b7bd}
 @media(max-width:950px){.doctors-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doctors-filter-panel{grid-template-columns:1fr 1fr}.doctors-search{grid-column:1/-1}.doctors-clear{grid-column:1/-1}}
 @media(max-width:640px){.doctors-container,.doctors-header-inner{width:calc(100% - 30px)}.doctors-header{height:66px}.doctors-header-links{gap:12px;font-size:0}.doctors-header-links span{display:none}.doctors-header-links a{font-size:9px}.doctors-hero{padding:42px 0 22px}.doctors-hero>.doctors-container{min-height:300px;align-items:flex-start}.doctors-hero-copy{max-width:100%}.doctors-hero h1{font-size:39px}.doctors-hero-copy>p{font-size:10px;max-width:270px}.doctors-hero-symbol{left:-32px;top:92px;width:170px;height:160px;opacity:.75}.doctors-hero-symbol>div{width:94px;height:94px;border-radius:30px}.doctors-hero-symbol>div svg{width:44px}.doctors-hero-symbol>span{width:36px;height:36px;right:12px;bottom:13px}.doctors-hero-bottom{bottom:0;gap:13px;font-size:8px}.doctors-hero-bottom span{gap:5px}.doctors-content{padding-top:30px;padding-bottom:40px}.doctors-title-row h2{font-size:20px}.doctors-title-row p{font-size:9px}.doctors-total{padding:7px 9px;gap:6px}.doctors-total b{font-size:15px}.doctors-total span{font-size:8px}.doctors-filter-panel{grid-template-columns:1fr 1fr;padding:10px;gap:8px}.doctors-search{grid-column:1/-1;height:45px}.doctors-select{height:45px}.doctors-select select{font-size:9px}.doctors-clear{grid-column:1/-1;height:40px}.doctors-grid{grid-template-columns:1fr;gap:10px}.patient-doctor-card{padding:16px}.patient-doctor-card h3{font-size:13px}.doctors-footer>div{align-items:flex-start;flex-direction:column;gap:10px}.doctors-footer .brand{font-size:19px}}
+
+/* Doctor profile and appointment booking */
+.doctor-card-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.doctor-profile-page{min-height:100vh;background:#f5f9f8;color:#173747}
+.doctor-profile-container{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.doctor-profile-hero{background:linear-gradient(120deg,#0b2d40,#105b5d);color:#fff;padding:38px 0}
+.doctor-profile-hero>.doctor-profile-container{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.doctor-profile-identity{display:flex;align-items:center;gap:20px;min-width:0}
+.doctor-profile-avatar{width:112px;height:112px;flex:none;border-radius:30px;background:#ffffff18;border:1px solid #ffffff30;display:grid;place-items:center;color:#c4f0e7}
+.doctor-profile-name h1{font-size:30px;margin:9px 0 4px;color:#fff}
+.doctor-profile-name>p{font-size:12px;color:#c1d8d9;margin:0}
+.doctor-profile-name>p span{padding:0 7px;color:#65c9b7}
+.doctor-profile-verified{display:inline-flex;align-items:center;gap:6px;background:#ffffff18;border:1px solid #ffffff24;border-radius:30px;padding:6px 10px;font-size:9px;color:#bdeee1}
+.doctor-profile-rating{display:flex;align-items:center;gap:6px;color:#f4bf61;margin-top:11px}
+.doctor-profile-rating b{font-size:13px;color:#fff}.doctor-profile-rating span{font-size:9px;color:#c1d8d9}
+.doctor-profile-actions{display:flex;align-items:center;gap:9px;flex:none}
+.doctor-action-primary,.doctor-action-secondary{min-height:45px;padding:0 17px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font:inherit;font-size:10px;font-weight:800;transition:.18s}
+.doctor-action-primary{background:#0ca696;color:#fff;border:1px solid #0ca696;box-shadow:0 9px 20px #061d2c25}
+.doctor-action-primary:hover{background:#078d83;transform:translateY(-1px)}
+.doctor-action-secondary{background:#ffffff12;border:1px solid #ffffff38;color:#fff}
+.doctor-action-secondary:disabled{opacity:.68;cursor:not-allowed}
+.doctor-profile-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:17px;padding-top:25px;padding-bottom:55px;align-items:start}
+.doctor-profile-main{display:grid;gap:15px;min-width:0}
+.doctor-profile-panel{background:#fff;border:1px solid #e5eeec;border-radius:16px;padding:21px;box-shadow:0 6px 22px #17374706}
+.doctor-panel-heading{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.doctor-panel-heading>span{width:38px;height:38px;border-radius:11px;background:#e9f6f2;color:#0b9589;display:grid;place-items:center;flex:none}
+.doctor-panel-heading h2{font-size:14px;color:#173b4a;margin:0 0 3px}
+.doctor-panel-heading p{font-size:9px;color:#92a1a5;margin:0}
+.doctor-profile-bio{font-size:11px;color:#6e8389;line-height:2.1;margin:0}
+.doctor-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.doctor-profile-stats>div{display:grid;grid-template-columns:25px 1fr;align-items:center;column-gap:7px;background:#f6faf9;border:1px solid #edf3f1;border-radius:11px;padding:12px}
+.doctor-profile-stats svg{grid-row:span 2;color:#0b9b8f;width:17px}
+.doctor-profile-stats b{font-size:15px;color:#244653}
+.doctor-profile-stats span{font-size:8px;color:#87999d}
+.doctor-hours-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.doctor-hours-list>div{display:grid;grid-template-columns:1fr auto;gap:5px;background:#f8fbfa;border:1px solid #edf2f0;border-radius:10px;padding:11px 12px}
+.doctor-hours-list b{font-size:10px;color:#31515d}
+.doctor-hours-list span{font-size:10px;color:#0a8c81;font-weight:700}
+.doctor-hours-list small{grid-column:1/-1;font-size:8px;color:#9aa8aa}
+.doctor-profile-muted{display:flex;align-items:center;gap:7px;font-size:9px;color:#92a1a5;margin:0;line-height:1.8}
+.doctor-review-list{display:grid;gap:0}
+.doctor-review-list article{padding:12px 0;border-top:1px solid #eef2f1}
+.doctor-review-list article:first-child{border-top:0;padding-top:0}
+.doctor-review-list article>div{display:flex;justify-content:space-between;align-items:center}
+.doctor-review-stars{font-size:13px;letter-spacing:2px;color:#e4aa47}
+.doctor-review-list time{font-size:8px;color:#9ba8ab}
+.doctor-review-list p{font-size:10px;color:#6f8388;line-height:1.8;margin:7px 0 0}
+.doctor-profile-sidebar{display:grid;gap:14px}
+.doctor-price-panel{background:linear-gradient(150deg,#fff,#f3faf8)}
+.doctor-sidebar-kicker{font-size:9px;color:#83969a}
+.doctor-price-panel>strong{display:block;font-size:29px;color:#0a877d;margin:8px 0}
+.doctor-price-panel>strong small{font-size:12px}
+.doctor-price-panel>p{font-size:9px;color:#8b9b9e;margin:0 0 16px}
+.doctor-action-full{width:100%;box-sizing:border-box}
+.doctor-info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #eef2f1;font-size:9px}
+.doctor-info-row>span{color:#8b9b9e}.doctor-info-row>b{color:#3b5963}
+.doctor-verified-label{display:flex;align-items:center;gap:5px;color:#0b987d!important}
+.doctor-profile-trust{border:1px solid #dceee8;border-radius:14px;background:#edf8f4;padding:16px;color:#0b8f80}
+.doctor-profile-trust>svg{width:22px;display:block;margin-bottom:8px}
+.doctor-profile-trust>b{font-size:11px}
+.doctor-profile-trust>p{font-size:9px;line-height:1.9;color:#718c87;margin:6px 0 0}
+.doctor-booking-panel{grid-column:1/-1;scroll-margin-top:20px}
+.doctor-booking-content{display:grid;gap:14px}
+.doctor-booking-summary{display:flex;align-items:center;justify-content:space-between;background:#f5faf8;border:1px solid #e8f1ed;border-radius:11px;padding:12px 14px}
+.doctor-booking-summary>span{display:flex;align-items:center;gap:7px;font-size:9px;color:#71898a}
+.doctor-booking-summary>span svg{width:16px;color:#0b9589}
+.doctor-booking-summary>b{font-size:13px;color:#0b887d}
+.doctor-booking-summary small{font-size:8px;color:#8b9c9d;font-weight:400}
+.doctor-booking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.doctor-booking-fields label{display:grid;gap:7px;font-size:9px;color:#607980;font-weight:700}
+.doctor-booking-fields input,.doctor-booking-fields select{height:45px;border:1px solid #e2ece9;border-radius:10px;padding:0 12px;background:#fff;color:#294c57;font:inherit;font-size:11px;min-width:0}
+.doctor-book-submit{width:100%;cursor:pointer}
+.doctor-book-submit:disabled{opacity:.55;cursor:not-allowed}
+.doctor-booking-note{font-size:8px;color:#9aa7a9;text-align:center}
+.doctor-booking-error,.doctor-booking-success{font-size:10px;padding:11px 13px;border-radius:9px;margin:0}
+.doctor-booking-error{background:#fff2f0;color:#a34e45;border:1px solid #f3d9d4}
+.doctor-booking-success{background:#edf8f2;color:#167b5d;border:1px solid #d6eee2}
+.doctor-spin{animation:doctorSpin 1s linear infinite}
+@keyframes doctorSpin{to{transform:rotate(360deg)}}
+@media(max-width:850px){.doctor-profile-layout{grid-template-columns:1fr}.doctor-profile-sidebar{grid-template-columns:1fr 1fr}.doctor-profile-trust{grid-column:1/-1}.doctor-profile-hero>.doctor-profile-container{align-items:flex-start;flex-direction:column}.doctor-profile-actions{width:100%}.doctor-profile-actions>*{flex:1}}
+@media(max-width:600px){.doctor-profile-container{width:calc(100% - 30px)}.doctor-profile-hero{padding:25px 0}.doctor-profile-identity{gap:13px}.doctor-profile-avatar{width:76px;height:76px;border-radius:22px}.doctor-profile-avatar svg{width:38px}.doctor-profile-name h1{font-size:20px}.doctor-profile-name>p{font-size:9px}.doctor-profile-actions{gap:7px}.doctor-action-primary,.doctor-action-secondary{padding:0 10px;font-size:9px;min-height:43px}.doctor-profile-layout{padding-top:14px;gap:12px}.doctor-profile-panel{padding:16px}.doctor-profile-sidebar{grid-template-columns:1fr}.doctor-profile-trust{grid-column:auto}.doctor-profile-stats{gap:6px}.doctor-profile-stats>div{padding:9px 7px;grid-template-columns:19px 1fr;gap:4px}.doctor-profile-stats svg{width:14px}.doctor-profile-stats b{font-size:13px}.doctor-profile-stats span{font-size:7px}.doctor-hours-list{grid-template-columns:1fr}.doctor-booking-fields{grid-template-columns:1fr}.doctor-profile-name h1{margin-top:7px}}
