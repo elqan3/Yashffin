@@ -10,7 +10,6 @@ export function createClient() {
 
   return createBrowserClient(url, key, {
     cookieOptions: {
-      name: "yashffin-auth",
       path: "/",
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
