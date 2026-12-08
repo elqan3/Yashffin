@@ -200,7 +200,7 @@ export default function DoctorsPage() {
         ) : (
           <div className="doctors-grid">
             {filteredDoctors.map((doctor) => (
-              <article className="patient-doctor-card" key={doctor.user_id}>
+              <Link href={`/doctors/${doctor.user_id}`} className="patient-doctor-card doctor-card-link" key={doctor.user_id}>
                 <div className="patient-doctor-card-top">
                   <div className="patient-doctor-avatar"><UserRound size={29} /></div>
                   <span className="patient-doctor-verified"><BadgeCheck size={14} /> معتمد</span>
@@ -223,7 +223,7 @@ export default function DoctorsPage() {
                     <small>سعر الاستشارة</small>
                   </div>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         )}
