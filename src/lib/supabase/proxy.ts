@@ -12,6 +12,13 @@ export async function updateSession(request: NextRequest) {
   }
 
   const supabase = createServerClient(url, key, {
+    cookieOptions: {
+      name: "yashffin-auth",
+      path: "/",
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 60 * 60 * 24 * 30,
+    },
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -35,7 +42,6 @@ export async function updateSession(request: NextRequest) {
   });
 
   // Refresh/validate the auth token on every matched request.
-  // Never use getSession() alone to authorize a user.
   await supabase.auth.getClaims();
 
   return supabaseResponse;
