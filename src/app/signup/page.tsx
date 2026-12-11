@@ -18,28 +18,6 @@ type FormState = {
   password: string;
 };
 
-function normalizeLibyanPhone(input: string): string {
-  const digits = input
-    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
-    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
-  const compact = digits.replace(/[\s()-]/g, "");
-
-  let normalized = "";
-  if (/^09[1-5]\d{7}$/.test(compact)) {
-    normalized = `+218${compact.slice(1)}`;
-  } else if (/^\+2189[1-5]\d{7}$/.test(compact)) {
-    normalized = compact;
-  } else {
-    throw new Error("رقم الهاتف غير صالح. استخدم 091 أو 092 أو 093 أو 094 أو 095 متبوعة بسبعة أرقام.");
-  }
-
-  if (/^(\d)\1{6}$/.test(normalized.slice(-7))) {
-    throw new Error("رقم الهاتف يبدو وهمياً. أدخل رقم هاتف حقيقياً.");
-  }
-
-  return normalized;
-}
-
 export default function SignupPage() {
   const router = useRouter();
   const [form, setForm] = useState<FormState>({
@@ -63,10 +41,13 @@ export default function SignupPage() {
       const fatherName = form.fatherName.trim().replace(/\s+/g, " ");
       const lastName = form.lastName.trim().replace(/\s+/g, " ");
       const email = form.email.trim().toLowerCase();
-      const phone = normalizeLibyanPhone(form.phone);
+      const phone = form.phone.trim();
 
       if (!firstName || !fatherName || !lastName) {
         throw new Error("يرجى إدخال الاسم الأول واسم الأب واللقب.");
+      }
+      if (!phone) {
+        throw new Error("رقم الهاتف مطلوب.");
       }
 
       const supabase = createClient();
@@ -90,7 +71,7 @@ export default function SignupPage() {
           throw new Error("هذا البريد الإلكتروني مستخدم بالفعل.");
         }
         if (signupError.message.toLowerCase().includes("database error")) {
-          throw new Error("رقم الهاتف أو الاسم الثلاثي مستخدم بالفعل، أو أن البيانات غير صالحة.");
+          throw new Error("رقم الهاتف أو الاسم الثلاثي مستخدم بالفعل.");
         }
         throw signupError;
       }
@@ -145,9 +126,8 @@ export default function SignupPage() {
               <label htmlFor="email">البريد الإلكتروني</label>
               <div className="field"><Mail /><input id="email" name="email" type="email" value={form.email} onChange={update} placeholder="name@example.com" required autoComplete="email" dir="ltr" /></div>
 
-              <label htmlFor="phone">رقم الهاتف الليبي</label>
-              <div className="field"><Phone /><input id="phone" name="phone" type="tel" value={form.phone} onChange={update} placeholder="0912345678 أو +218912345678" required autoComplete="tel" dir="ltr" /></div>
-              <p className="auth-legal">الصيغة المقبولة: 091–095 متبوعة بسبعة أرقام، أو مع مفتاح ليبيا +218.</p>
+              <label htmlFor="phone">رقم الهاتف</label>
+              <div className="field"><Phone /><input id="phone" name="phone" type="tel" value={form.phone} onChange={update} placeholder="رقم الهاتف" required autoComplete="tel" dir="ltr" /></div>
 
               <label htmlFor="password">كلمة المرور</label>
               <div className="field"><LockKeyhole /><input id="password" name="password" type="password" value={form.password} onChange={update} placeholder="8 أحرف على الأقل" required minLength={8} autoComplete="new-password" /></div>
