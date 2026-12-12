@@ -26,14 +26,39 @@ export default function AdminDashboard() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [stats, setStats] = useState({ users: 0, patients: 0, doctors: 0, appointments: 0, pendingDoctors: 0, reviews: 0 });
-  const [, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [accessDenied, setAccessDenied] = useState(false);
+  const [signedInEmail, setSignedInEmail] = useState("");
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [section, setSection] = useState<"overview" | "patients" | "doctors" | "appointments">("overview");
   const [mobileNav, setMobileNav] = useState(false);
 
   const loadDashboard = useCallback(async () => {
-    setLoading(true); setError("");
+    setLoading(true); setError(""); setAccessDenied(false);
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || !authData.user) {
+      setAccessDenied(true);
+      setLoading(false);
+      return;
+    }
+    setSignedInEmail(authData.user.email ?? "");
+    const { data: adminRole, error: roleError } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", authData.user.id)
+      .eq("role", "admin")
+      .maybeSingle();
+    if (roleError) {
+      setError("تعذّر التحقق من صلاحيات الحساب: " + roleError.message);
+      setLoading(false);
+      return;
+    }
+    if (!adminRole) {
+      setAccessDenied(true);
+      setLoading(false);
+      return;
+    }
     const [profileRes, demoRes, realPatientRes, doctorRes, appointmentRes, userCount, patientCount, doctorCount, appointmentCount, pendingCount, reviewCount] = await Promise.all([
       supabase.from("profiles").select("id,full_name,phone,created_at").order("created_at", { ascending: false }).limit(8),
       supabase.from("admin_demo_patients").select("id,full_name,email,phone,birth_date,gender,blood_type,city_id,created_at").order("created_at", { ascending: false }),
@@ -65,6 +90,9 @@ export default function AdminDashboard() {
   useEffect(() => { void loadDashboard(); }, [loadDashboard]);
 
   const filteredDemo = demoPatients.filter((p) => (p.full_name + " " + p.email + " " + (p.phone ?? "")).toLowerCase().includes(query.toLowerCase()));
+
+  if (loading) return <main className="admin-shell" dir="rtl"><section className="admin-main"><div className="admin-content"><div className="admin-panel"><h2>جارٍ التحقق من صلاحيات الإدارة…</h2><p>يتم التحقق من الحساب قبل تحميل بيانات المنصة.</p></div></div></section></main>;
+  if (accessDenied) return <main className="admin-shell" dir="rtl"><section className="admin-main"><div className="admin-content"><div className="admin-panel" style={{maxWidth: 620, margin: "10vh auto", padding: 32, textAlign: "center"}}><ShieldCheck size={42}/><h1>لا تملك صلاحية الوصول</h1><p>الحساب الحالي ليس حساب مدير في يشفين.</p><p dir="ltr">{signedInEmail || "لم يتم تسجيل الدخول"}</p><p>سجّل الخروج ثم ادخل باستخدام حساب الإدارة المعتمد: abdulathim@elqantri.ly</p><form action="/auth/signout" method="post"><button className="admin-refresh" type="submit">تسجيل الخروج</button></form></div></div></section></main>;
   const nav = [
     { id: "overview", label: "نظرة عامة", icon: LayoutDashboard },
     { id: "patients", label: "المرضى", icon: Users },
